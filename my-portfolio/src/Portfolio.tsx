@@ -185,7 +185,7 @@ TeskUp - Backend Web Developer Team Lead (May 2025 - Present)
     contact: `CONTACT ME:
 
 Email: fatimavaliyeva704@gmail.com
-LinkedIn: linkedin.com/in/fatima-valiyeva
+LinkedIn: https://www.linkedin.com/in/0x73656e74696e656c/
 GitHub: github.com/faytonn
 Location: Prague 8, Czech Republic
 
@@ -286,9 +286,7 @@ Feel free to reach out for collaborations or opportunities!`,
             </p>
 
             <p className="max-w-2xl mx-auto text-slate-300 text-sm md:text-base">
-              Crafting scalable backend systems with C#, ASP.NET Core, Docker &
-              Kubernetes. I like clean architecture, calm colors, and tools
-              that actually work.
+              Backend developer specializing in C# and ASP.NET Core. Building skills in Docker, Kubernetes, and modern DevOps while creating clean, reliable systems.
             </p>
 
             <div className="mt-8 flex justify-center gap-4 flex-wrap">
@@ -401,33 +399,58 @@ Feel free to reach out for collaborations or opportunities!`,
           </section>
 
 
-          <section className="flex justify-center gap-4">
-            {/* email / github / linkedin icons */}
-          </section>
+                    <section className="mt-10 flex flex-col items-center gap-3">
+            {/* Icon row */}
+            <div className="flex justify-center gap-4">
+              <a
+                href="mailto:fatimavaliyeva704@gmail.com"
+                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
+              >
+                <Mail className="w-5 h-5 text-slate-200" />
+              </a>
+              <a
+                href="https://github.com/faytonn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
+              >
+                <Github className="w-5 h-5 text-slate-200" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/0x73656e74696e656c/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
+              >
+                <Linkedin className="w-5 h-5 text-slate-200" />
+              </a>
+            </div>
 
-          <section className="flex justify-center gap-4">
-            <a
-              href="mailto:fatimavaliyeva704@gmail.com"
-              className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-            >
-              <Mail className="w-5 h-5 text-slate-200" />
-            </a>
-            <a
-              href="https://github.com/faytonn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-            >
-              <Github className="w-5 h-5 text-slate-200" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/0x73656e74696e656c/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-            >
-              <Linkedin className="w-5 h-5 text-slate-200" />
-            </a>
+            {/* Text row with copy-friendly contacts */}
+            <div className="text-xs md:text-sm text-slate-300 flex flex-col items-center gap-1">
+              <span className="font-medium text-slate-100 select-all">
+                fatimavaliyeva704@gmail.com
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="https://github.com/faytonn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-2 hover:underline"
+                >
+                  github.com/faytonn
+                </a>
+                <span className="hidden md:inline text-slate-500">•</span>
+                <a
+                  href="https://www.linkedin.com/in/0x73656e74696e656c/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-2 hover:underline"
+                >
+                  LinkedIn profile
+                </a>
+              </div>
+            </div>
           </section>
         </div>
       </div>
