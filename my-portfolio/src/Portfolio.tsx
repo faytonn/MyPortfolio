@@ -13,6 +13,7 @@ import {
   Server,
   Box,
   Cog,
+  FileText,
 } from "lucide-react";
 
 const Portfolio: React.FC = () => {
@@ -121,30 +122,35 @@ const Portfolio: React.FC = () => {
   ];
 
 
-  const skills = {
-    languages: ["C#", "Python", "MSSQL", "HTML/CSS", "JavaScript", "C++"],
-    frameworks: ["ASP.NET Core", "Entity Framework", "SignalR", "RabbitMQ"],
-    tools: ["Docker", "Kubernetes", "GitLab CI", "RabbitMQ", "PostgreSQL", "SQL Server"],
-  };
+const skills = {
+  languages: ["C#", "SQL", "Python (basic)", "JavaScript (basic)", "C++ (basic)"],
+  backend: ["ASP.NET Core", "Entity Framework Core", "REST APIs", "JWT Auth", "SignalR"],
+  messaging: ["Kafka", "RabbitMQ"],
+  databases: ["PostgreSQL", "SQL Server"],
+  tools: ["Docker", "Kubernetes", "Git/GitHub", "Ansible", "Postman"],
+};
 
-   const skillSections = [
-    {
-      title: "Programming Languages",
-      items: ["C#", "SQL", "Python", "JavaScript", "C++"],
-    },
-    {
-      title: "Backend",
-      items: ["ASP.NET Core", "Entity Framework Core", "REST APIs"],
-    },
-    {
-      title: "Databases",
-      items: ["PostgreSQL", "SQL Server"],
-    },
-    {
-      title: "Tools & Technologies",
-      items: ["Docker", "Kubernetes", "Kafka", "RabbitMQ", "SignalR", "Git/GitHub", "Postman"],
-    },
-  ];
+
+
+const skillSections = [
+  {
+    title: "Programming Languages",
+    items: ["C#", "SQL", "Python (basic)", "JavaScript (basic)", "C++ (basic)"],
+  },
+  {
+    title: "Backend Development",
+    items: ["ASP.NET Core", "Entity Framework Core", "REST APIs", "JWT Authentication", "SignalR"],
+  },
+  {
+    title: "Databases",
+    items: ["PostgreSQL", "SQL Server"],
+  },
+  {
+    title: "DevOps & Tools",
+    items: ["Docker", "Kubernetes", "Kafka", "Git/GitHub", "Ansible", "RabbitMQ", "Postman"],
+  },
+];
+
 
   const commands: any = {
     help: "Available commands: help, about, skills, projects, experience, contact, clear, mode [terminal|3d], exit",
@@ -290,21 +296,32 @@ Feel free to reach out for collaborations or opportunities!`,
             </p>
 
             <div className="mt-8 flex justify-center gap-4 flex-wrap">
-              <button
+            <button
                 onClick={() => setMode("terminal")}
                 className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-orange-500 to-amber-600 text-slate-950 font-semibold text-sm md:text-base shadow-lg shadow-orange-900/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all"
-              >
+            >
                 <Terminal className="w-4 h-4" />
                 Enter Terminal
-              </button>
+            </button>
 
-              <button
+            <button
                 onClick={() => setMode("3d")}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-100 text-sm md:text-base hover:border-orange-400 hover:bg-slate-800 transition-all"
-              >
+            >
                 <Box className="w-4 h-4" />
                 Explore Projects
-              </button>
+            </button>
+
+            {/* Resume / CV button */}
+            <a
+                href="/FatimaValiyeva_CV.pdf" // ← put your actual CV path or external link here
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600/80 bg-slate-900/60 text-slate-100 text-sm md:text-base hover:border-emerald-400 hover:bg-slate-800 transition-all"
+            >
+                <FileText className="w-4 h-4" />
+                View Resume
+            </a>
             </div>
           </header>
 
@@ -317,7 +334,7 @@ Feel free to reach out for collaborations or opportunities!`,
                 value: "Core",
                 desc: "C#, ASP.NET Core, SQL Server, Docker, K8s, Kafka",
               },
-              { icon: Server, label: "Experience", value: "2+ yrs", desc: "Internships & teams" },
+              { icon: Server, label: "Experience", value: "1+ yrs", desc: "Internships & teams" },
             ].map((stat, idx) => (
 
               <article
@@ -429,7 +446,7 @@ Feel free to reach out for collaborations or opportunities!`,
             {/* Text row with copy-friendly contacts */}
             <div className="text-xs md:text-sm text-slate-300 flex flex-col items-center gap-1">
               <span className="font-medium text-slate-100 select-all">
-                fatimavaliyeva704@gmail.com
+                fatimavaliyeva0704@gmail.com
               </span>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
