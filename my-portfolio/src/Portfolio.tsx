@@ -463,7 +463,7 @@ Feel free to reach out for collaborations or opportunities!`,
           >
             <div className="mb-4">
               <div className="text-amber-500">
-                ⚙ Welcome to Fatima&apos;s Mechanical Portfolio Terminal v1.0 ⚙
+                 Welcome to Fatima&apos;s  Portfolio Terminal v1.0 
               </div>
               <div className="text-amber-700">
                 Type &apos;help&apos; to see available commands
