@@ -38,7 +38,7 @@ const Portfolio: React.FC = () => {
     }
   }, [mode]);
 
-  const projects = [
+    const projects = [
     {
       name: "BookIt",
       description:
@@ -46,13 +46,15 @@ const Portfolio: React.FC = () => {
       tech: ["C#", "ASP.NET Core", "Entity Framework", "SQL Server", "RabbitMQ", "Docker"],
       color: "from-amber-600 to-orange-700",
       position: { x: -200, y: 50 },
+      github: "https://github.com/faytonn/BookIt",
     },
     {
-      name: "TeskUp",
-      description: "Learning platform with e-commerce for course materials",
-      tech: ["ASP.NET Core", "AI Support", "SignalR", "Cloudinary"],
+      name: "Pomodoro App (Backend)",
+      description: "Backend of Pomodoro time management application",
+      tech: ["ASP.NET Core", "SQL Server", "Cloudinary", "JWT", "SMTP"],
       color: "from-yellow-700 to-amber-800",
       position: { x: 0, y: 50 },
+      github: "https://github.com/faytonn/PomodoroAppBackend",
     },
     {
       name: "StudyRooms",
@@ -61,6 +63,7 @@ const Portfolio: React.FC = () => {
       tech: ["ASP.NET Core", "Entity Framework", "SQL Server", "SignalR"],
       color: "from-orange-600 to-red-800",
       position: { x: 200, y: 50 },
+      github: "https://github.com/faytonn/StudyRooms",
     },
     {
       name: "WebhookFortress",
@@ -69,8 +72,10 @@ const Portfolio: React.FC = () => {
       tech: ["C#", "ASP.NET Core", "Entity Framework", "NuGet Package", "HMAC"],
       color: "from-amber-700 to-yellow-900",
       position: { x: -100, y: -100 },
+      github: "https://github.com/faytonn/webhook-fortress",
     },
   ];
+
   const skillGroups = [
     {
       title: "Programming Languages",
@@ -408,7 +413,7 @@ Feel free to reach out for collaborations or opportunities!`,
               <Mail className="w-5 h-5 text-slate-200" />
             </a>
             <a
-              href="https://github.com/fatima-valiyeva"
+              href="https://github.com/faytonn"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
@@ -416,7 +421,7 @@ Feel free to reach out for collaborations or opportunities!`,
               <Github className="w-5 h-5 text-slate-200" />
             </a>
             <a
-              href="https://linkedin.com/in/fatima-valiyeva"
+              href="https://www.linkedin.com/in/0x73656e74696e656c/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
@@ -442,7 +447,7 @@ Feel free to reach out for collaborations or opportunities!`,
             </div>
             <div className="text-amber-500 text-sm flex items-center gap-2">
               <Cog className="w-3 h-3 animate-spin-slow" />
-              fatima@mechanical-portfolio:~
+              fatima@portfolio:~
             </div>
             <button
               onClick={() => setMode("landing")}
@@ -683,15 +688,17 @@ Feel free to reach out for collaborations or opportunities!`,
               </div>
 
               <div className="flex gap-4 mt-4">
-                <button className="flex-1 px-4 py-2.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-semibold text-sm hover:shadow-lg hover:shadow-orange-700/40 transition-all">
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-semibold text-sm hover:shadow-lg hover:shadow-orange-700/40 transition-all"
+                >
                   View on GitHub
-                </button>
-                <button className="px-4 py-2.5 rounded-lg border border-slate-600 bg-slate-900 text-sm text-slate-100 hover:border-orange-400 hover:bg-slate-800 transition-all">
-                  Live Demo
-                </button>
+                </a>
               </div>
-            </div>
           </div>
+        </div>
         )}
 
         {/* Bottom hint */}
