@@ -1,4 +1,11 @@
 {
+  "name": "fatima-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "npm.cmd run dev --prefix my-portfolio",
+    "build": "npm.cmd run build --prefix my-portfolio",
+    "preview": "npm.cmd run preview --prefix my-portfolio"
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.17"
   }

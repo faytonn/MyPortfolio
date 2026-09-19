@@ -1,20 +1,48 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from "react";
-import {
-  Terminal,
-  Code,
-  Mail,
-  Github,
-  Linkedin,
-  Rocket,
-  Sparkles,
-  Layers,
-  Database,
-  Server,
-  Box,
-  Cog,
-  FileText,
-} from "lucide-react";
+import { Terminal, Mail, Github, Linkedin, Phone, ExternalLink } from "lucide-react";
+
+const Sigil = () => (
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 28 28"
+    fill="none"
+    aria-hidden="true"
+    className="text-brass"
+  >
+    <circle cx="14" cy="14" r="9" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M14 4v5" stroke="currentColor" strokeWidth="1.2" />
+  </svg>
+);
+
+const SectionIndex = ({
+  numeral,
+  label,
+  compact = false,
+}: {
+  numeral?: string;
+  label: string;
+  compact?: boolean;
+}) => (
+  <div
+    className={`flex items-baseline gap-3 font-mono text-[11px] tracking-[0.16em] ${
+      compact ? "" : "mb-8"
+    }`}
+  >
+    {numeral ? (
+      <>
+        <span className="text-brass">{numeral}</span>
+        <span className="text-muted">/</span>
+      </>
+    ) : null}
+    <span className="text-muted">{label}</span>
+  </div>
+);
+
+const Hairline = () => (
+  <div className="rule-tick my-16 h-px w-full bg-line" />
+);
 
 const Portfolio: React.FC = () => {
   const [mode, setMode] = useState("landing");
@@ -22,8 +50,8 @@ const Portfolio: React.FC = () => {
   const [currentCommand, setCurrentCommand] = useState("");
   const [showCursor, setShowCursor] = useState(true);
   const terminalRef = useRef<HTMLDivElement | null>(null);
-  const [rotation, setRotation] = useState(0);
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
+  const [rotation, setRotation] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => setShowCursor((prev) => !prev), 500);
@@ -31,131 +59,205 @@ const Portfolio: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (mode === "3d") {
-      const interval = setInterval(() => {
-        setRotation((prev) => (prev + 0.5) % 360);
-      }, 50);
-      return () => clearInterval(interval);
-    }
-  }, [mode]);
+    if (mode !== "3d" || selectedProject) return;
+    const interval = setInterval(() => {
+      setRotation((prev) => (prev + 0.5) % 360);
+    }, 50);
+    return () => clearInterval(interval);
+  }, [mode, selectedProject]);
 
-    const projects = [
+  const emphasizedSkills = new Set(["C#", ".NET / ASP.NET Core", "PostgreSQL", "Docker"]);
+
+  const projects = [
+    {
+      name: "RelayRoom",
+      description:
+        "Browser-based room system for transferring files, text, and voice recordings between devices in real time, with temporary cloud storage and automatic expiry.",
+      highlights: [
+        "transferring files, text, and voice recordings between devices in real time",
+        "temporary cloud storage and automatic expiry",
+      ],
+      tech: [
+        "C#",
+        "ASP.NET Core",
+        "EF Core",
+        "TypeScript",
+        "PostgreSQL",
+        "SignalR",
+        "xUnit",
+        "React",
+        "Azure",
+        "GitHub Actions",
+        "Docker",
+      ],
+      github: "https://github.com/faytonn/relayroom",
+    },
     {
       name: "BookIt",
       description:
-        "Event Management System with multi-user booking and real-time updates",
-      tech: ["C#", "ASP.NET Core", "Entity Framework", "SQL Server", "RabbitMQ", "Docker"],
-      color: "from-amber-600 to-orange-700",
-      position: { x: -200, y: 50 },
+        "Event ticket booking and management system with multi-language support, real-time seat reservations, and an administrative dashboard.",
+      highlights: [
+        "multi-language support",
+        "real-time seat reservations",
+        "an administrative dashboard",
+      ],
+      tech: [
+        "C#",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "SQL Server",
+        "RabbitMQ",
+        "Docker",
+        "Stripe",
+        "Cloudinary",
+        "MailKit",
+      ],
       github: "https://github.com/faytonn/BookIt",
-    },
-    {
-      name: "Pomodoro App (Backend)",
-      description: "Backend of Pomodoro time management application",
-      tech: ["ASP.NET Core", "SQL Server", "Cloudinary", "JWT", "SMTP"],
-      color: "from-yellow-700 to-amber-800",
-      position: { x: 0, y: 50 },
-      github: "https://github.com/faytonn/PomodoroAppBackend",
-    },
-    {
-      name: "StudyRooms",
-      description:
-        "Virtual study platform with Pomodoro timers and real-time chat",
-      tech: ["ASP.NET Core", "Entity Framework", "SQL Server", "SignalR"],
-      color: "from-orange-600 to-red-800",
-      position: { x: 200, y: 50 },
-      github: "https://github.com/faytonn/StudyRooms",
     },
     {
       name: "WebhookFortress",
       description:
-        "Webhook processing library with validation and signature verification",
-      tech: ["C#", "ASP.NET Core", "Entity Framework", "NuGet Package", "HMAC"],
-      color: "from-amber-700 to-yellow-900",
-      position: { x: -100, y: -100 },
+        "NuGet package for securely handling webhooks in ASP.NET Core applications, preventing duplicate processing and validating signatures from providers such as Stripe and GitHub.",
+      highlights: [
+        "preventing duplicate processing",
+        "validating signatures from providers such as Stripe and GitHub",
+      ],
+      tech: [
+        "C#",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "NuGet Packaging",
+        "HMAC cryptography",
+      ],
       github: "https://github.com/faytonn/webhook-fortress",
+    },
+  ];
+
+  const experience = [
+    {
+      company: "Apple",
+      location: "Prague, Czech Republic",
+      role: "Software Engineer Intern",
+      dates: "Mar 2026 – Sep 2026",
+      bullets: [
+        "Built an internal repository-health platform with Django and React evaluating 1,500+ CoreOS repositories across 30 engineering checks and 6 health dimensions, covering documentation, testing, security, AI adoption, and delivery health.",
+        "Integrated Bitbucket, GitHub, and internal CI/CD systems to aggregate repository metadata and generate per-check evidence, health scores, trends, and actionable recommendations for engineering teams.",
+        "Placed 2nd in the intern presentation cohort for the final project presentation.",
+      ],
+    },
+    {
+      company: "HP Inc.",
+      location: "Prague, Czech Republic",
+      role: "Software Systems Engineer Intern",
+      dates: "May 2025 – Mar 2026",
+      bullets: [
+        "Automated ksqlDB streams and Kafka Connect JDBC sinks into PostgreSQL with Ansible for a Kubernetes telemetry pipeline aggregating data from 32+ factory servers worldwide and a 60M+ device fleet.",
+        "Built and maintained Kafka Connect Docker images, resolving dependency, schema, and failed-record issues through log analysis and remediating Harbor-flagged vulnerabilities.",
+      ],
+    },
+    {
+      company: "TeskUp",
+      location: "Baku, Azerbaijan (Remote)",
+      role: "Backend Web Developer (Team Lead)",
+      dates: "May 2025 – Apr 2026",
+      bullets: [
+        "Led a 4-person backend team at an early-stage EdTech startup, assigning tasks and reviewing code.",
+        "Designed ASP.NET Core REST APIs for bookings, payments, and integrations.",
+      ],
     },
   ];
 
   const skillGroups = [
     {
-      title: "Programming Languages",
-      note: "Core coding languages",
-      skills: [
-        { name: "C#", level: "Strong", value: 85 },
-        { name: "SQL", level: "Strong", value: 70 },
-        { name: "Python", level: "Basic", value: 40 },
-        { name: "JavaScript", level: "Basic", value: 30 },
-        { name: "C++", level: "Basic", value: 25 },
-      ],
+      title: "Languages",
+      skills: ["C#", "Python", "TypeScript", "JavaScript", "C++"],
     },
     {
-      title: "Backend & Frameworks",
-      note: "Daily drivers",
+      title: "Backend",
       skills: [
-        { name: "ASP.NET Core", level: "Strong", value: 80 },
-        { name: "Entity Framework Core", level: "Intermediate", value: 65 },
-        { name: "REST APIs", level: "Strong", value: 75 },
-        { name: "SignalR", level: "Basic", value: 40 },
+        ".NET / ASP.NET Core",
+        "Django",
+        "Entity Framework Core",
+        "REST APIs",
+        "SignalR",
+        "JWT / Auth",
       ],
     },
     {
       title: "Databases",
-      note: "Relational focus",
-      skills: [
-        { name: "PostgreSQL", level: "Intermediate", value: 60 },
-        { name: "SQL Server", level: "Intermediate", value: 60 },
-      ],
+      skills: ["PostgreSQL", "Microsoft SQL Server"],
     },
     {
-      title: "Tools & Technologies",
-      note: "Ecosystem & infra",
+      title: "DevOps & Infrastructure",
       skills: [
-        { name: "Docker", level: "Intermediate", value: 60 },
-        { name: "Kubernetes", level: "Basic", value: 35 },
-        { name: "Kafka", level: "Basic", value: 35 },
-        { name: "RabbitMQ", level: "Basic", value: 35 },
-        { name: "Git/GitHub", level: "Intermediate", value: 70 },
-        { name: "Postman", level: "Intermediate", value: 65 },
+        "Docker",
+        "Kubernetes",
+        "Apache Kafka",
+        "Azure",
+        "Ansible",
+        "GitHub Actions / CI/CD",
+        "Linux",
+        "RabbitMQ",
       ],
     },
   ];
 
+  const skills = {
+    languages: ["C#", "Python", "TypeScript", "JavaScript", "C++"],
+    backend: [
+      ".NET",
+      "ASP.NET Core",
+      "Entity Framework Core",
+      "LINQ",
+      "Django",
+      "REST APIs",
+      "SignalR",
+      "JWT/Auth",
+      "OpenAPI/Swagger",
+    ],
+    databases: ["Microsoft SQL Server", "PostgreSQL"],
+    devops: [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Azure",
+      "Apache Kafka",
+      "Ansible",
+      "GitHub Actions",
+      "CI/CD",
+      "Bash",
+      "PowerShell",
+      "RabbitMQ",
+    ],
+    tools: ["Git", "GitHub", "Bitbucket", "Postman", "NuGet"],
+  };
 
-const skills = {
-  languages: ["C#", "SQL", "Python (basic)", "JavaScript (basic)", "C++ (basic)"],
-  backend: ["ASP.NET Core", "Entity Framework Core", "REST APIs", "JWT Auth", "SignalR"],
-  messaging: ["Kafka", "RabbitMQ"],
-  databases: ["PostgreSQL", "SQL Server"],
-  tools: ["Docker", "Kubernetes", "Git/GitHub", "Ansible", "Postman"],
-};
+  const spokenLanguages = [
+    "Azerbaijani (Native)",
+    "English (C1)",
+    "Turkish (B2)",
+    "Russian (B1)",
+    "German (A2)",
+    "Czech (A1)",
+  ];
 
-
-
-const skillSections = [
-  {
-    title: "Programming Languages",
-    items: ["C#", "SQL", "Python (basic)", "JavaScript (basic)", "C++ (basic)"],
-  },
-  {
-    title: "Backend Development",
-    items: ["ASP.NET Core", "Entity Framework Core", "REST APIs", "JWT Authentication", "SignalR"],
-  },
-  {
-    title: "Databases",
-    items: ["PostgreSQL", "SQL Server"],
-  },
-  {
-    title: "DevOps & Tools",
-    items: ["Docker", "Kubernetes", "Kafka", "Git/GitHub", "Ansible", "RabbitMQ", "Postman"],
-  },
-];
-
+  const formatExperience = () => {
+    let output = "WORK EXPERIENCE:\n\n";
+    experience.forEach((job) => {
+      output += `${job.company} — ${job.role}\n`;
+      output += `${job.location} · ${job.dates}\n`;
+      job.bullets.forEach((bullet) => {
+        output += `• ${bullet}\n`;
+      });
+      output += "\n";
+    });
+    return output.trimEnd();
+  };
 
   const commands: any = {
-    help: "Available commands: help, about, skills, projects, experience, contact, clear, mode [terminal|3d], exit",
-    about: `Hey! I'm Fatima Valiyeva, a Software Engineer passionate about backend systems.
-I love building scalable systems and solving complex problems.`,
+    help: "Available commands: help, about, skills, projects, experience, education, contact, clear, mode [terminal|3d], exit",
+    about: `Hey! I'm Fatima Valiyeva, a backend-focused software engineer in Prague.
+I work on distributed systems, DevOps, infrastructure, and developer tooling — building reliable, scalable backend systems and engineering platforms.`,
     skills: () => {
       let output = "TECHNICAL SKILLS:\n\n";
       Object.entries(skills).forEach(([category, items]) => {
@@ -163,6 +265,8 @@ I love building scalable systems and solving complex problems.`,
         (items as string[]).forEach((item) => (output += `  • ${item}\n`));
         output += "\n";
       });
+      output += "SPOKEN LANGUAGES:\n";
+      spokenLanguages.forEach((lang) => (output += `  • ${lang}\n`));
       return output;
     },
     projects: () => {
@@ -170,33 +274,32 @@ I love building scalable systems and solving complex problems.`,
       projects.forEach((proj, idx) => {
         output += `${idx + 1}. ${proj.name}\n   ${proj.description}\n   Tech: ${proj.tech.join(
           ", "
-        )}\n\n`;
+        )}\n   GitHub: ${proj.github}\n\n`;
       });
       output += 'Tip: Try "mode 3d" to explore projects in 3D!';
       return output;
     },
-    experience: `WORK EXPERIENCE:
+    experience: formatExperience,
+    education: `EDUCATION:
 
-HP Inc. - Software Systems Engineer Intern (May 2025 - Present)
-• Configuring Kafka message brokers and PostgreSQL on Kubernetes
-• Creating Docker images with IBM i DSM/GSKit laptop units
-• Building schema registries for better data distribution
-• Collaborating with backend and DevOps teams
-
-TeskUp - Backend Web Developer Team Lead (May 2025 - Present)
-• Leading a team, assigning tasks, and mentoring peers
-• Developing backend for e-commerce learning platform
-• Coordinating with frontend and AI teams
-• Developing REST APIs in ASP.NET Core`,
+Czech University of Life Sciences (ČZU) — Prague, Czech Republic
+Bachelor of Science in Informatics
+Oct 2025 – Jun 2028`,
     contact: `CONTACT ME:
 
-Email: fatimavaliyeva704@gmail.com
+Email: fatimavaliyeva0704@gmail.com
+Phone: +420 775 084 641
 LinkedIn: https://www.linkedin.com/in/0x73656e74696e656c/
 GitHub: github.com/faytonn
-Location: Prague 8, Czech Republic
+Location: Prague, Czech Republic
 
 Feel free to reach out for collaborations or opportunities!`,
     clear: "clear",
+  };
+
+  const openProjects = () => {
+    setSelectedProject(null);
+    setMode("3d");
   };
 
   const handleCommand = (cmd: string) => {
@@ -215,6 +318,7 @@ Feel free to reach out for collaborations or opportunities!`,
     if (trimmed.startsWith("mode ")) {
       const newMode = trimmed.split(" ")[1];
       if (newMode === "terminal" || newMode === "3d") {
+        if (newMode === "3d") setSelectedProject(null);
         setMode(newMode);
         setTerminalHistory([
           ...terminalHistory,
@@ -264,364 +368,347 @@ Feel free to reach out for collaborations or opportunities!`,
     }
   }, [terminalHistory]);
 
-  // LANDING MODE – COZY TECH
   if (mode === "landing") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-50 overflow-hidden relative">
-        <div className="pointer-events-none absolute inset-0 opacity-30">
-          <div className="absolute -top-32 -left-24 w-96 h-96 bg-orange-600/20 blur-3xl rounded-full" />
-          <div className="absolute -bottom-40 right-0 w-[28rem] h-[28rem] bg-emerald-600/15 blur-3xl rounded-full" />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
-          <header className="text-center mb-16">
-            <div className="flex justify-center mb-8">
-              <div className="relative">
-                <div className="absolute inset-0 rounded-full bg-orange-500/30 blur-2xl" />
-                <Rocket className="relative w-16 h-16 text-orange-400 drop-shadow-lg" />
-              </div>
+      <div className="min-h-screen bg-bg text-ink font-sans">
+        <div className="mx-auto max-w-[1080px] px-6 py-20 md:py-24">
+          <header className="mb-20 text-center">
+            <div className="mb-8 flex justify-center">
+              <Sigil />
             </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-emerald-200">
-              FATIMA VALIYEVA
+            <h1 className="font-serif text-[44px] font-semibold leading-tight text-ink md:text-[60px]">
+              Fatima Valiyeva
             </h1>
+            <div className="mx-auto mt-5 h-px w-20 bg-brass" />
 
-            <p className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-slate-900/70 border border-slate-700/80 text-sm md:text-base text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Software Engineer · Backend · DevOps
+            <p className="mt-6 font-mono text-[12px] text-muted">
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-brass align-middle" />
+              Software Engineer · Backend · Distributed Systems
             </p>
 
-            <p className="max-w-2xl mx-auto text-slate-300 text-sm md:text-base">
-              Backend developer specializing in C# and ASP.NET Core. Building skills in Docker, Kubernetes, and modern DevOps while creating clean, reliable systems.
+            <p className="mx-auto mt-6 max-w-[34em] text-[15px] leading-relaxed text-muted md:text-base">
+              Backend-focused software engineer with experience in distributed
+              systems, DevOps, infrastructure, and developer tooling. Focused on
+              building reliable, scalable backend systems and engineering
+              platforms.
             </p>
 
-            <div className="mt-8 flex justify-center gap-4 flex-wrap">
-            <button
+            <div className="mx-auto mt-10 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+              <button
                 onClick={() => setMode("terminal")}
-                className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-orange-500 to-amber-600 text-slate-950 font-semibold text-sm md:text-base shadow-lg shadow-orange-900/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all"
-            >
-                <Terminal className="w-4 h-4" />
+                className="inline-flex w-full items-center justify-center gap-2 rounded-mechanical border border-copper bg-brass px-5 py-2.5 font-sans text-sm font-medium text-bg transition-colors hover:bg-[#c49649] sm:w-auto"
+              >
+                <Terminal className="h-3.5 w-3.5" />
                 Enter Terminal
-            </button>
-
-            <button
-                onClick={() => setMode("3d")}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600 bg-slate-900/70 text-slate-100 text-sm md:text-base hover:border-orange-400 hover:bg-slate-800 transition-all"
-            >
-                <Box className="w-4 h-4" />
-                Explore Projects
-            </button>
-
-            {/* Resume / CV button */}
-            <a
-                href="/FatimaValiyeva_CV.pdf" // ← put your actual CV path or external link here
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600/80 bg-slate-900/60 text-slate-100 text-sm md:text-base hover:border-emerald-400 hover:bg-slate-800 transition-all"
-            >
-                <FileText className="w-4 h-4" />
-                View Resume
-            </a>
+              </button>
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:w-auto">
+                <button
+                  onClick={openProjects}
+                  className="inline-flex items-center justify-center rounded-mechanical border border-line px-5 py-2.5 text-sm text-ink transition-colors hover:border-brass hover:text-brass"
+                >
+                  Explore Projects
+                </button>
+                <a
+                  href="/FatimaValiyeva_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-mechanical border border-line px-5 py-2.5 text-sm text-ink transition-colors hover:border-brass hover:text-brass"
+                >
+                  View Resume
+                </a>
+              </div>
             </div>
           </header>
 
-            <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-16">
-            {[
-              { icon: Code, label: "Projects", value: "4+", desc: "Backend-heavy builds" },
-              {
-                icon: Layers,
-                label: "Tech Stack",
-                value: "Core",
-                desc: "C#, ASP.NET Core, SQL Server, Docker, K8s, Kafka",
-              },
-              { icon: Server, label: "Experience", value: "1+ yrs", desc: "Internships & teams" },
-            ].map((stat, idx) => (
+          <Hairline />
 
-              <article
-                key={idx}
-                className="relative overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/70 backdrop-blur-sm p-5 hover:border-orange-400/80 transition-all"
-              >
-                <div className="absolute inset-0 opacity-0 hover:opacity-10 pointer-events-none bg-gradient-to-br from-orange-500 to-emerald-500 transition-opacity" />
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="p-2 rounded-lg bg-slate-800">
-                    <stat.icon className="w-5 h-5 text-orange-300" />
-                  </div>
-                  <div className="text-xs uppercase tracking-[0.15em] text-slate-400">
+          <section>
+            <SectionIndex numeral="I" label="INDEX" />
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-0">
+              {[
+                {
+                  label: "Projects",
+                  value: "3",
+                  desc: "RelayRoom, BookIt, WebhookFortress",
+                },
+                {
+                  label: "Tech Stack",
+                  value: "Core",
+                  desc: "C#, ASP.NET Core, Django, Kafka, Kubernetes",
+                },
+                {
+                  label: "Experience",
+                  value: "Apple · HP",
+                  desc: "Backend, DevOps, and engineering platforms",
+                },
+              ].map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className={`sm:px-6 first:sm:pl-0 last:sm:pr-0 ${
+                    idx > 0 ? "border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pt-0" : ""
+                  }`}
+                >
+                  <div className="font-mono text-[11px] tracking-[0.14em] text-brass">
                     {stat.label}
                   </div>
-                </div>
-                <div className="text-2xl font-semibold text-slate-50">
-                  {stat.value}
-                </div>
-                <p className="mt-1 text-sm text-slate-400">{stat.desc}</p>
-              </article>
-            ))}
-          </section>
-                   {/* Tech stack grouped like CV, with levels */}
-          <section className="max-w-4xl mx-auto mb-12">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold tracking-[0.18em] text-slate-400 uppercase">
-                Tech Stack
-              </h2>
-              <span className="text-xs text-slate-400">
-                Same sections as my CV · honest levels
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.title}
-                  className="rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-4"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
-                      {group.title}
-                    </h3>
-                    {group.note && (
-                      <span className="text-[10px] text-slate-500">
-                        {group.note}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    {group.skills.map((skill) => (
-                      <div key={skill.name}>
-                        <div className="flex items-center justify-between mb-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-slate-100">
-                              {skill.name}
-                            </span>
-                            <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-600 text-slate-300">
-                              {skill.level}
-                            </span>
-                          </div>
-                          <span className="text-xs text-slate-400">
-                            {skill.value}%
-                          </span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 transition-all"
-                            style={{ width: `${skill.value}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="mt-2 font-serif text-[22px] text-ink">{stat.value}</div>
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted">{stat.desc}</p>
                 </div>
               ))}
             </div>
           </section>
 
+          <Hairline />
 
-                    <section className="mt-10 flex flex-col items-center gap-3">
-            {/* Icon row */}
-            <div className="flex justify-center gap-4">
-              <a
-                href="mailto:fatimavaliyeva704@gmail.com"
-                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-              >
-                <Mail className="w-5 h-5 text-slate-200" />
-              </a>
-              <a
-                href="https://github.com/faytonn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-              >
-                <Github className="w-5 h-5 text-slate-200" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/0x73656e74696e656c/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-slate-900/80 border border-slate-700 hover:border-orange-400 hover:bg-slate-800 transition-all"
-              >
-                <Linkedin className="w-5 h-5 text-slate-200" />
-              </a>
+          <section>
+            <SectionIndex numeral="II" label="EXPERIENCE" />
+            <div>
+              {experience.map((job, idx) => (
+                <article
+                  key={`${job.company}-${job.dates}`}
+                  className={idx > 0 ? "mt-10 border-t border-line pt-10" : ""}
+                >
+                  <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between">
+                    <div>
+                      <h3 className="font-serif text-[24px] text-ink">{job.company}</h3>
+                      <p className="mt-1 text-sm text-muted">{job.role}</p>
+                    </div>
+                    <div className="mt-2 font-mono text-[12px] text-muted md:mt-1 md:text-right">
+                      <div>{job.dates}</div>
+                      <div>{job.location}</div>
+                    </div>
+                  </div>
+                  <ul className="mt-5 space-y-3 text-[14px] leading-relaxed text-ink/90">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span className="mt-0.5 shrink-0 text-brass">▹</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
+          </section>
 
-            {/* Text row with copy-friendly contacts */}
-            <div className="text-xs md:text-sm text-slate-300 flex flex-col items-center gap-1">
-              <span className="font-medium text-slate-100 select-all">
-                fatimavaliyeva0704@gmail.com
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href="https://github.com/faytonn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline-offset-2 hover:underline"
-                >
-                  github.com/faytonn
-                </a>
-                <span className="hidden md:inline text-slate-500">•</span>
-                <a
-                  href="https://www.linkedin.com/in/0x73656e74696e656c/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline-offset-2 hover:underline"
-                >
-                  LinkedIn profile
-                </a>
+          <Hairline />
+
+          <section>
+            <SectionIndex numeral="III" label="STACK" />
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+              {skillGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="mb-4 font-mono text-[11px] tracking-[0.16em] text-muted">
+                    {group.title}
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {group.skills.map((skill) => {
+                      const emphasized = emphasizedSkills.has(skill);
+                      return (
+                        <li
+                          key={skill}
+                          className={`flex items-center gap-2 text-[14px] ${
+                            emphasized ? "font-medium text-ink" : "text-muted"
+                          }`}
+                        >
+                          {emphasized && (
+                            <span className="h-[5px] w-[5px] shrink-0 bg-brass" />
+                          )}
+                          {!emphasized && <span className="w-[5px] shrink-0" />}
+                          {skill}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <Hairline />
+
+          <section>
+            <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.2fr_1fr]">
+              <div>
+                <SectionIndex numeral="IV" label="EDUCATION" />
+                <h3 className="font-serif text-[22px] text-ink">
+                  Czech University of Life Sciences (ČZU)
+                </h3>
+                <p className="mt-2 text-sm text-muted">
+                  Bachelor of Science in Informatics
+                </p>
+                <p className="mt-2 font-mono text-[12px] text-muted">
+                  Prague, Czech Republic · Oct 2025 – Jun 2028
+                </p>
+              </div>
+              <div>
+                <SectionIndex numeral="" label="SPOKEN LANGUAGES" />
+                <p className="text-[14px] leading-7 text-muted">
+                  {spokenLanguages.join("  ·  ")}
+                </p>
               </div>
             </div>
           </section>
+
+          <Hairline />
+
+          <footer className="flex flex-col items-start gap-3 pb-8 text-[13px] text-muted md:flex-row md:flex-wrap md:items-center md:gap-x-5">
+            <a
+              href="mailto:fatimavaliyeva0704@gmail.com"
+              className="inline-flex items-center gap-2 text-ink transition-colors hover:text-brass"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              fatimavaliyeva0704@gmail.com
+            </a>
+            <a href="tel:+420775084641" className="inline-flex items-center gap-2 hover:text-brass">
+              <Phone className="h-3.5 w-3.5" />
+              +420 775 084 641
+            </a>
+            <a
+              href="https://github.com/faytonn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:text-brass"
+            >
+              <Github className="h-3.5 w-3.5" />
+              github.com/faytonn
+            </a>
+            <a
+              href="https://www.linkedin.com/in/0x73656e74696e656c/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 hover:text-brass"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn profile
+            </a>
+            <span>Prague, Czech Republic</span>
+          </footer>
         </div>
       </div>
     );
   }
 
-  // TERMINAL MODE
   if (mode === "terminal") {
     return (
-      <div className="min-h-screen bg-stone-950 text-amber-400 font-mono p-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-amber-950 border-2 border-amber-800 rounded-t-lg px-4 py-2 flex items-center justify-between">
-            <div className="flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-700 border border-red-900" />
-              <div className="w-3 h-3 rounded-full bg-yellow-700 border border-yellow-900" />
-              <div className="w-3 h-3 rounded-full bg-green-700 border border-green-900" />
+      <div className="min-h-screen bg-bg p-4 font-mono text-ink md:p-8">
+        <div className="mx-auto max-w-5xl">
+          <div className="corner-frame overflow-hidden rounded-mechanical border border-line bg-surface">
+            <div className="flex items-center justify-between border-b border-line px-4 py-2">
+              <div className="flex gap-1.5">
+                <div className="h-2 w-2 rounded-full bg-copper" />
+                <div className="h-2 w-2 rounded-full bg-brass" />
+                <div className="h-2 w-2 rounded-full bg-muted" />
+              </div>
+              <div className="text-[12px] text-muted">fatima@portfolio:~</div>
+              <button
+                onClick={() => setMode("landing")}
+                className="text-[12px] text-muted hover:text-brass"
+              >
+                Exit
+              </button>
             </div>
-            <div className="text-amber-500 text-sm flex items-center gap-2">
-              <Cog className="w-3 h-3 animate-spin-slow" />
-              fatima@portfolio:~
-            </div>
-            <button
-              onClick={() => setMode("landing")}
-              className="text-amber-500 hover:text-amber-300 text-sm"
+
+            <div
+              ref={terminalRef}
+              className="h-[600px] overflow-y-auto p-5 text-[13px] leading-relaxed"
             >
-              Exit
-            </button>
-          </div>
+              <div className="mb-4 text-muted">
+                <div className="text-brass">Welcome to Fatima&apos;s Portfolio Terminal v1.0</div>
+                <div>Type &apos;help&apos; to see available commands</div>
+                <div>Try &apos;mode 3d&apos; to switch to Mechanism Explorer!</div>
+              </div>
 
-          <div
-            ref={terminalRef}
-            className="bg-stone-900 border-2 border-amber-800 border-t-0 rounded-b-lg p-6 h-[600px] overflow-y-auto"
-          >
-            <div className="mb-4">
-              <div className="text-amber-500">
-                 Welcome to Fatima&apos;s  Portfolio Terminal v1.0 
-              </div>
-              <div className="text-amber-700">
-                Type &apos;help&apos; to see available commands
-              </div>
-              <div className="text-amber-700 mb-2">
-                Try &apos;mode 3d&apos; to switch to Mechanism Explorer!
-              </div>
-            </div>
+              {terminalHistory.map((entry, idx) => (
+                <div key={idx} className="mb-2">
+                  {entry.type === "command" && (
+                    <div className="flex">
+                      <span className="mr-2 text-brass">›</span>
+                      <span>{entry.text}</span>
+                    </div>
+                  )}
+                  {entry.type === "output" && (
+                    <div className="ml-4 whitespace-pre-wrap text-ink/85">{entry.text}</div>
+                  )}
+                  {entry.type === "error" && (
+                    <div className="ml-4 text-danger">{entry.text}</div>
+                  )}
+                </div>
+              ))}
 
-            {terminalHistory.map((entry, idx) => (
-              <div key={idx} className="mb-2">
-                {entry.type === "command" && (
-                  <div className="flex">
-                    <span className="text-amber-600 mr-2">⚙</span>
-                    <span className="text-amber-400">{entry.text}</span>
-                  </div>
-                )}
-                {entry.type === "output" && (
-                  <div className="text-amber-200 whitespace-pre-wrap ml-4">
-                    {entry.text}
-                  </div>
-                )}
-                {entry.type === "error" && (
-                  <div className="text-red-400 ml-4">{entry.text}</div>
-                )}
+              <div className="flex items-center">
+                <span className="mr-2 text-brass">›</span>
+                <input
+                  type="text"
+                  value={currentCommand}
+                  onChange={(e) => setCurrentCommand(e.target.value)}
+                  onKeyDown={handleKeyPress}
+                  className="flex-1 bg-transparent text-ink outline-none"
+                  autoFocus
+                />
+                {showCursor && <span className="text-brass">▊</span>}
               </div>
-            ))}
-
-            <div className="flex items-center">
-              <span className="text-amber-600 mr-2">⚙</span>
-              <input
-                type="text"
-                value={currentCommand}
-                onChange={(e) => setCurrentCommand(e.target.value)}
-                onKeyDown={handleKeyPress}
-                className="flex-1 bg-transparent border-none outline-none text-amber-400"
-                autoFocus
-              />
-              {showCursor && <span className="text-amber-400">▊</span>}
             </div>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            {["help", "about", "skills", "projects", "experience", "contact", "mode 3d"].map(
-              (cmd) => (
-                <button
-                  key={cmd}
-                  onClick={() => {
-                    setCurrentCommand(cmd);
-                    handleCommand(cmd);
-                    setCurrentCommand("");
-                  }}
-                  className="px-3 py-1 bg-amber-950 border border-amber-800 hover:bg-amber-900 hover:border-amber-600 rounded text-amber-400 text-sm transition-colors"
-                >
-                  {cmd}
-                </button>
-              )
-            )}
+            {[
+              "help",
+              "about",
+              "skills",
+              "projects",
+              "experience",
+              "education",
+              "contact",
+              "mode 3d",
+            ].map((cmd) => (
+              <button
+                key={cmd}
+                onClick={() => {
+                  handleCommand(cmd);
+                  setCurrentCommand("");
+                }}
+                className="rounded-mechanical border border-line px-3 py-1 text-[12px] text-muted transition-colors hover:border-brass hover:text-brass"
+              >
+                {cmd}
+              </button>
+            ))}
           </div>
         </div>
-
-        <style>{`
-          @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          .animate-spin-slow {
-            animation: spin-slow 4s linear infinite;
-          }
-        `}</style>
       </div>
     );
   }
 
-  // 3D MODE
-  // 3D MODE – COZY PROJECT ORBIT
   if (mode === "3d") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-50 relative overflow-hidden">
-        {/* Soft background glows & lines */}
-        <div className="pointer-events-none absolute inset-0 opacity-40">
-          <div className="absolute -top-40 -left-32 w-[28rem] h-[28rem] bg-orange-500/15 blur-3xl rounded-full" />
-          <div className="absolute bottom-[-10rem] right-[-6rem] w-[32rem] h-[32rem] bg-emerald-500/10 blur-3xl rounded-full" />
-          <div className="absolute inset-y-0 left-1/4 w-px bg-gradient-to-b from-transparent via-slate-600/40 to-transparent" />
-          <div className="absolute inset-y-0 right-1/4 w-px bg-gradient-to-b from-transparent via-slate-600/40 to-transparent" />
-        </div>
-
-        {/* Top controls */}
-        <div className="absolute top-6 left-6 z-20 flex gap-4">
+      <div className="relative min-h-screen overflow-hidden bg-bg text-ink font-sans">
+        <div className="absolute top-6 left-6 z-20 flex gap-3">
           <button
             onClick={() => setMode("landing")}
-            className="px-4 py-2 rounded-lg bg-slate-900/80 border border-slate-700 text-sm text-slate-100 hover:border-orange-400 hover:bg-slate-800 transition-all"
+            className="rounded-mechanical border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-brass hover:text-brass"
           >
             ← Home
           </button>
           <button
             onClick={() => setMode("terminal")}
-            className="px-4 py-2 rounded-lg bg-slate-900/80 border border-slate-700 text-sm text-slate-100 flex items-center gap-2 hover:border-orange-400 hover:bg-slate-800 transition-all"
+            className="inline-flex items-center gap-2 rounded-mechanical border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-brass hover:text-brass"
           >
-            <Terminal className="w-4 h-4" />
+            <Terminal className="h-3.5 w-3.5" />
             Terminal
           </button>
         </div>
 
-        {/* Title */}
         <div className="absolute top-6 right-6 z-20 text-right">
-          <h2 className="text-3xl font-semibold mb-1 text-slate-100 tracking-tight">
-            Project Orbit
-          </h2>
-          <p className="text-sm text-slate-300">
-            Click on a card to inspect the project
+          <SectionIndex numeral="III" label="PROJECTS" compact />
+          <p className="mt-1 font-mono text-[11px] text-muted">
+            Click a card to inspect
           </p>
         </div>
 
-        {/* 3D orbit */}
-        <div className="relative h-screen flex items-center justify-center perspective-1000">
+        <div className="perspective-1000 relative flex h-screen items-center justify-center">
           <div
-            className="relative w-full h-full"
+            className="relative h-full w-full"
             style={{ transform: `rotateY(${rotation * 0.1}deg)` }}
           >
             {projects.map((project, idx) => {
@@ -630,145 +717,107 @@ Feel free to reach out for collaborations or opportunities!`,
               const x = Math.cos(angle + rotation * 0.01) * radius;
               const z = Math.sin(angle + rotation * 0.01) * radius;
               const scale = 1 + z / 500;
+              const y = idx === 1 ? 16 : idx === 2 ? -8 : 0;
 
               return (
-                <div
-                  key={idx}
+                <button
+                  key={project.name}
+                  type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="absolute top-1/2 left-1/2 cursor-pointer -translate-x-1/2 -translate-y-1/2 transition-all duration-300"
+                  className="absolute top-1/2 left-1/2 cursor-pointer text-left"
                   style={{
-                    transform: `translate(-50%, -50%) translate3d(${x}px, ${project.position.y}px, ${z}px) scale(${scale})`,
+                    transform: `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${z}px) scale(${scale})`,
                     zIndex: Math.floor(z + 500),
                     opacity: scale > 0.7 ? 1 : 0.45,
                   }}
                 >
-                  <div className="relative group">
-                    {/* subtle glow around card */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-orange-500/40 via-amber-300/5 to-emerald-400/40 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                    <div className="relative min-w-[280px] max-w-sm rounded-2xl bg-slate-900/90 border border-slate-700/70 shadow-xl shadow-black/40 px-6 py-5 backdrop-blur-md group-hover:border-orange-400/80 transition-all">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 rounded-lg bg-slate-800/80">
-                          <Layers className="w-5 h-5 text-orange-300" />
-                        </div>
-                        <h3 className="text-lg font-semibold text-slate-50">
-                          {project.name}
-                        </h3>
-                      </div>
-
-                      <p className="text-sm text-slate-200/90 mb-3">
-                        {project.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {project.tech.slice(0, 3).map((tech, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full text-xs bg-slate-800/80 border border-slate-600 text-slate-100"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                        {project.tech.length > 3 && (
-                          <span className="px-2.5 py-1 rounded-full text-xs bg-slate-800/80 border border-slate-600 text-slate-100">
-                            +{project.tech.length - 3}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                  <div className="min-w-[280px] max-w-sm rounded-mechanical border border-line bg-surface px-6 py-5 transition-colors hover:border-brass">
+                    <h3 className="font-serif text-xl text-ink">{project.name}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {project.description}
+                    </p>
+                    <p className="mt-4 font-mono text-[11px] text-muted">
+                      {project.tech.slice(0, 3).join(" · ")}
+                      {project.tech.length > 3 ? ` · +${project.tech.length - 3}` : ""}
+                    </p>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
         </div>
 
-        {/* Project detail modal */}
         {selectedProject && (
           <div
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 flex items-center justify-center p-6"
+            className="fixed inset-0 z-30 flex items-center justify-center bg-bg/80 p-6"
           >
-            <div
+            <article
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full rounded-2xl bg-slate-950/95 border border-slate-700 shadow-2xl shadow-black/60 px-8 py-7 animate-scale-in"
+              className="corner-frame relative w-full max-w-2xl rounded-mechanical border border-line bg-surface px-8 py-7"
             >
-              <div className="absolute inset-x-12 -top-[1px] h-px bg-gradient-to-r from-transparent via-orange-400/80 to-transparent" />
-
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-semibold text-slate-50">
-                  {selectedProject.name}
-                </h2>
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <h2 className="font-serif text-3xl text-ink">{selectedProject.name}</h2>
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="text-slate-400 hover:text-slate-100 text-2xl leading-none"
+                  className="text-muted hover:text-brass"
+                  aria-label="Close"
                 >
                   ×
                 </button>
               </div>
 
-              <p className="text-slate-200 mb-5">
+              <p className="text-[15px] leading-relaxed text-muted">
                 {selectedProject.description}
               </p>
 
-              <div className="mb-5">
-                <h3 className="text-sm font-semibold tracking-[0.18em] text-slate-400 uppercase mb-2">
-                  Technologies
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.tech.map((tech: string, i: number) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1.5 rounded-full text-xs bg-slate-900 border border-slate-700 text-slate-100"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <ul className="mt-6 space-y-3 text-[14px] text-ink/90">
+                {selectedProject.highlights.map((item: string) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-0.5 shrink-0 text-brass">▹</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-              <div className="flex gap-4 mt-4">
+              <p className="mt-8 font-mono text-[12px] leading-7 text-muted">
+                {selectedProject.tech.join("  ·  ")}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={selectedProject.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 text-center px-4 py-2.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-semibold text-sm hover:shadow-lg hover:shadow-orange-700/40 transition-all"
+                  className="inline-flex items-center gap-2 rounded-mechanical border border-copper bg-brass px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-[#c49649]"
                 >
+                  <Github className="h-3.5 w-3.5" />
                   View on GitHub
                 </a>
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-mechanical border border-line px-5 py-2.5 text-sm text-ink transition-colors hover:border-brass hover:text-brass"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Live demo
+                  </a>
+                )}
               </div>
+            </article>
           </div>
-        </div>
         )}
 
-        {/* Bottom hint */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900/80 border border-slate-700/80 backdrop-blur-md text-xs text-slate-200">
-            <Sparkles className="w-4 h-4 text-orange-300" />
-            <span>Cards auto-rotate · Click any project to inspect</span>
-          </div>
+        <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 font-mono text-[11px] text-muted">
+          Cards auto-rotate · Click any project to inspect
         </div>
-
-        <style>{`
-          .perspective-1000 {
-            perspective: 1000px;
-          }
-
-          @keyframes scale-in {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-          }
-
-          .animate-scale-in {
-            animation: scale-in 0.3s ease-out;
-          }
-        `}</style>
       </div>
     );
   }
 
   return null;
 };
-
 
 export default Portfolio;
