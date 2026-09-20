@@ -2,17 +2,23 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Terminal, Mail, Github, Linkedin, Phone, ExternalLink } from "lucide-react";
 
-const Sigil = () => (
+const Mark = () => (
   <svg
-    width="28"
+    width="22"
     height="28"
-    viewBox="0 0 28 28"
+    viewBox="0 0 22 28"
     fill="none"
     aria-hidden="true"
     className="text-brass"
   >
-    <circle cx="14" cy="14" r="9" stroke="currentColor" strokeWidth="1.2" />
-    <path d="M14 4v5" stroke="currentColor" strokeWidth="1.2" />
+    <circle cx="11" cy="7.5" r="5" stroke="currentColor" strokeWidth="1.2" />
+    <circle cx="11" cy="7.5" r="1.6" fill="currentColor" />
+    <path
+      d="M11 12.5v13M11 18h7M11 22h4.5M11 25.5h6"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="square"
+    />
   </svg>
 );
 
@@ -374,7 +380,7 @@ Feel free to reach out for collaborations or opportunities!`,
         <div className="mx-auto max-w-[1080px] px-6 py-20 md:py-24">
           <header className="mb-20 text-center">
             <div className="mb-8 flex justify-center">
-              <Sigil />
+              <Mark />
             </div>
 
             <h1 className="font-serif text-[44px] font-semibold leading-tight text-ink md:text-[60px]">
