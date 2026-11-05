@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fatima Valiyeva | Software Engineer</title>
-<meta name="description" content="Fatima Valiyeva, software engineer in Prague: backend, distributed systems, DevOps and infrastructure. Experience at Apple and HP." />
+<meta name="description" content="Fatima Valiyeva, software engineer in Prague: backend, cloud and AI. Experience at Apple, HP and TeskUp." />
 <meta property="og:title" content="Fatima Valiyeva | Software Engineer" />
-<meta property="og:description" content="Backend, distributed systems, DevOps and infrastructure. Experience at Apple and HP." />
+<meta property="og:description" content="Backend, cloud and AI. Experience at Apple, HP and TeskUp." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0C0C0D" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,7 +17,7 @@
 :root{
   --sable:#0C0C0D; --sable-2:#151517; --ghost:#18181A;
   --argent:#EDE6D6; --argent-dim:#A9A294;
-  --or:#D4A945; --gules:#C8402F; --gules-deep:#A12B21;
+  --or:#D4A945; --gules:#C8402F; --gules-deep:#A12B21; --azure:#1F3F7A;
   --line:#2A2824;
   --display:"Anton",Impact,sans-serif;
   --sans:"Inter",system-ui,sans-serif;
@@ -100,7 +100,7 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .head p{max-width:30em;color:var(--argent-dim);font-size:15px}
 
 /* banners */
-.banners{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
 .ban{position:relative}
 .rod{height:10px;margin:0 -14px;background:linear-gradient(var(--or),#9C7A2C);border-radius:6px;position:relative;z-index:2}
 .rod::before,.rod::after{content:"";position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--or)}
@@ -113,6 +113,7 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .cloth.gules{background:var(--gules-deep);color:var(--argent)}
 .cloth.or{background:var(--or);color:var(--sable)}
 .cloth.argent{background:var(--argent);color:var(--sable)}
+.cloth.azure{background:var(--azure);color:var(--argent)}
 .cloth .meta{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);letter-spacing:.16em;opacity:.8}
 .cloth svg.sig{width:64px;height:64px;margin:26px 0 18px;display:block}
 .cloth h3{font:400 clamp(46px,5vw,72px)/.9 var(--display);text-transform:uppercase;word-break:break-word}
@@ -121,6 +122,8 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .cloth ul li{padding-left:18px;position:relative;margin-top:6px}
 .cloth ul li::before{content:"\2726";position:absolute;left:0;font-size:10px;top:4px}
 .cloth.argent ul li::before{color:var(--gules)}
+.cloth.azure ul li::before{color:var(--or)}
+@media (max-width:760px){.banners{grid-template-columns:1fr}}
 .cloth .tech{margin-top:20px;font:400 12px/1.8 var(--mono);opacity:.85}
 .cloth .gh{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
 .cloth .gh:hover{gap:14px}
@@ -208,7 +211,6 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .realm li:hover b{color:var(--or)}
 .realm li:hover svg{transform:rotate(-8deg) scale(1.12)}
 @media (max-width:900px){.realms{grid-template-columns:1fr}}
-.tongues span.learning{border-style:dashed;color:var(--argent-dim)}
 
 /* the keep — cathedral survey panel */
 .keep{--kline:rgba(212,169,69,.16);--kline2:rgba(212,169,69,.34);--brass:#C9A04E;--brass-soft:rgba(212,169,69,.6);
@@ -456,7 +458,7 @@ footer a{text-decoration:none}
         <li>Azerbaijani <span>native</span></li>
         <li>English <span>C1</span> · Turkish <span>B2</span></li>
         <li>Russian <span>B2</span> · German <span>A2</span></li>
-        <li>Czech <span>A1</span> · Persian <span>learning</span></li>
+        <li>Czech <span>A1</span></li>
       </ul>
     </div>
     <p class="tagline">Happiest building <em>tools other engineers rely on</em>, and learning by shipping.</p>
@@ -475,11 +477,11 @@ footer a{text-decoration:none}
     <div class="when"><b>DEED I</b>Mar 2026 – Sep 2026<br />Prague, Czech Republic</div>
     <div>
       <h3>Apple</h3>
-      <div class="role">Software Engineer Intern</div>
+      <div class="role">Software Engineer Intern, CoreOS</div>
       <ul>
-        <li>Built an internal repository-health platform (Django, React) scoring 1,500+ CoreOS repositories on 30 checks across documentation, testing, security, AI adoption and delivery health.</li>
-        <li>Integrated Bitbucket, GitHub and internal CI/CD to surface per-check evidence, trends and recommendations; one run replaced about 375 hours of manual review.</li>
-        <li>CoreOS managers approved continuing the project after the pitch; placed 2nd of 8 interns in the final presentations.</li>
+        <li>Owned end to end an internal engineering-health platform (Django, React, PostgreSQL) scoring 2,500+ repositories on 45 static and AI-based checks across 6 quality dimensions.</li>
+        <li>Designed the evaluation pipeline and 16 integrations (source control, CI/CD, internal tools), turning about 375 hours of manual assessment into a 3–4-hour automated run.</li>
+        <li>Adopted across CoreOS after the internship; teams now track their repository-health scores against a 100% target set by engineering leadership.</li>
       </ul>
     </div>
   </article>
@@ -490,21 +492,22 @@ footer a{text-decoration:none}
       <h3>HP Inc.</h3>
       <div class="role">Software Systems Engineer Intern</div>
       <ul>
-        <li>Automated deployment of ksqlDB streams and Kafka Connect JDBC sinks to PostgreSQL with Ansible, in a Kubernetes telemetry pipeline processing data from 32+ factory servers and 60M+ devices produced annually.</li>
-        <li>Cut Kafka connector provisioning from about 25 to 2 minutes with reusable Ansible playbooks across development, integration and production environments.</li>
-        <li>Maintained and secured Kafka Connect Docker images: resolved dependency conflicts, schema mismatches and failed-record issues, and remediated Harbor-flagged vulnerabilities.</li>
+        <li>Built and operated a production Kafka pipeline on Kubernetes (KRaft, Schema Registry, ksqlDB, Kafka Connect, PostgreSQL) collecting telemetry from 32+ factory servers to trace units and find defect causes.</li>
+        <li>Automated ksqlDB and connector deployments across dev, integration and production with Ansible: setup from about 30 to 2 minutes.</li>
+        <li>Kept it secure and reliable: maintained custom Kafka Connect images, fixed schema mismatches and failed-record handling, remediated Harbor-reported vulnerabilities.</li>
       </ul>
     </div>
   </article>
 
   <article class="deed" data-r>
-    <div class="when"><b>DEED III</b>May 2025 – Apr 2026<br />Baku, Azerbaijan (Remote)</div>
+    <div class="when"><b>DEED III</b>May 2025 – Mar 2026<br />Baku, Azerbaijan (Remote)</div>
     <div>
       <h3>TeskUp</h3>
-      <div class="role">Backend Web Developer (Team Lead)</div>
+      <div class="role">Backend Developer &amp; Team Lead</div>
       <ul>
-        <li>Led a 4-person backend team at an early-stage EdTech startup: task assignment and code review.</li>
-        <li>Built most of the platform’s CRUD backend: 12+ ASP.NET Core REST endpoints covering bookings, payments and third-party integrations.</li>
+        <li>Owned backend architecture and API design for an EdTech platform, building C# services for authentication, bookings, payments and course access with ASP.NET Core and EF Core.</li>
+        <li>Led a four-person backend team from feature design through code review, breaking features into API and database tasks and reviewing every backend pull request.</li>
+        <li>Built tools to flag paid bookings with missing enrollments and used AI-assisted triage to identify duplicate support reports and route issues to the responsible team.</li>
       </ul>
     </div>
   </article>
@@ -514,7 +517,7 @@ footer a{text-decoration:none}
 <section class="block" id="banners">
   <div class="head" data-r>
     <h2>Banners <span class="g">raised</span></h2>
-    <p><span class="label">§ II — Projects</span><br />Three standards carried into the field. Hover a banner to see it catch the wind.</p>
+    <p><span class="label">§ II — Projects</span><br />Four standards carried into the field. Hover a banner to see it catch the wind.</p>
   </div>
   <div class="banners">
     <article class="ban" data-r>
@@ -526,12 +529,13 @@ footer a{text-decoration:none}
           <path d="M19 34Q32 14 45 34M40 28L45 34L38 36"/>
         </svg>
         <h3>RelayRoom</h3>
-        <p>Browser-based room system for transferring files, text and voice recordings between devices in real time, with temporary cloud storage and automatic expiry.</p>
+        <p>Cross-device file transfer: real-time rooms for files, text and voice notes.</p>
         <ul>
-          <li>Files, text, and voice recordings moved between devices in real time</li>
-          <li>Temporary cloud storage and automatic expiry</li>
+          <li>ASP.NET Core API deployed to Azure App Service</li>
+          <li>Uploaded files stored in Azure Blob Storage</li>
+          <li>Deployed by GitHub Actions on every push</li>
         </ul>
-        <p class="tech">C# · ASP.NET Core · EF Core · TypeScript · PostgreSQL · SignalR · xUnit · React · Azure · GitHub Actions · Docker</p>
+        <p class="tech">C# · ASP.NET Core · SignalR · EF Core · PostgreSQL · React · TypeScript · xUnit · Testcontainers · Azure · GitHub Actions</p>
         <a class="gh" href="https://relay-room.com" target="_blank" rel="noopener noreferrer">Visit relay-room.com <span>→</span></a>
         <a class="gh" href="https://github.com/faytonn/relayroom" target="_blank" rel="noopener noreferrer">GitHub <span>→</span></a>
       </div>
@@ -539,15 +543,36 @@ footer a{text-decoration:none}
 
     <article class="ban" data-r style="--rd:.12s">
       <div class="rod"></div>
+      <div class="cloth azure">
+        <div class="meta"><span>BANNER II</span><span>LLM GATEWAY</span></div>
+        <svg class="sig" viewBox="0 0 64 64" fill="none" stroke="#D4A945" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 6V60M22 60H42"/>
+          <path d="M30 12H12L6 18L12 24H30Z"/>
+          <path d="M34 30H52L58 36L52 42H34Z"/>
+        </svg>
+        <h3>ModelMux</h3>
+        <p>LLM gateway that routes chat requests across Anthropic and OpenAI by cost or p95 latency, with retries and fallback breakers.</p>
+        <ul>
+          <li>Cost- or p95-latency-based routing between providers</li>
+          <li>Retries and fallback circuit breakers</li>
+          <li>0% client errors through a full primary-provider outage in load tests</li>
+        </ul>
+        <p class="tech">Python · FastAPI · Anthropic &amp; OpenAI APIs · Prometheus · pytest · Docker · GitHub Actions</p>
+        <a class="gh" href="https://github.com/faytonn/modelmux" target="_blank" rel="noopener noreferrer">View on GitHub <span>→</span></a>
+      </div>
+    </article>
+
+    <article class="ban" data-r style="--rd:.24s">
+      <div class="rod"></div>
       <div class="cloth or">
-        <div class="meta"><span>BANNER II</span><span>EVENTS</span></div>
+        <div class="meta"><span>BANNER III</span><span>EVENTS</span></div>
         <svg class="sig" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
           <path d="M6 20H58V28A5 5 0 0 0 58 38V46H6V38A5 5 0 0 0 6 28Z"/>
           <path d="M44 22V44" stroke-dasharray="3 4"/>
           <path d="M16 38L18 30L23 34L27 26L31 34L36 30L38 38Z" fill="currentColor"/>
         </svg>
         <h3>BookIt</h3>
-        <p>Event ticket booking and management system with multi-language support, real-time seat reservations and an administrative dashboard.</p>
+        <p>Event management system: ticket booking with real-time seat reservations, multi-language support and an admin dashboard.</p>
         <ul>
           <li>Multi-language support</li>
           <li>Real-time seat reservations</li>
@@ -558,10 +583,10 @@ footer a{text-decoration:none}
       </div>
     </article>
 
-    <article class="ban" data-r style="--rd:.24s">
+    <article class="ban" data-r style="--rd:.36s">
       <div class="rod"></div>
       <div class="cloth argent">
-        <div class="meta"><span>BANNER III</span><span>NUGET</span></div>
+        <div class="meta"><span>BANNER IV</span><span>NUGET</span></div>
         <svg class="sig" viewBox="0 0 64 64" fill="none" stroke="#A12B21" stroke-width="3" aria-hidden="true">
           <path d="M12 60V26A20 20 0 0 1 52 26V60"/>
           <path d="M22 16V60M32 10V60M42 16V60M12 36H52M12 48H52"/>
@@ -587,23 +612,24 @@ footer a{text-decoration:none}
     <p><span class="label">§ III — Stack</span><br />The tools kept sharp, and the arms they bear.</p>
   </div>
   <div class="armory" data-r>
-    <div><h4 class="label">Programming</h4><ul><li data-i="csharp-plain">C#</li><li data-i="python-plain">Python</li><li data-i="typescript-plain">TypeScript</li><li data-i="javascript-plain">JavaScript</li><li data-i="cplusplus-plain">C++</li></ul></div>
-    <div><h4 class="label">Backend</h4><ul><li data-i="dotnetcore-plain">.NET / ASP.NET Core</li><li>Entity Framework Core</li><li>LINQ</li><li data-i="django-plain">Django</li><li>REST APIs</li><li>SignalR</li><li>JWT authentication</li><li>OpenAPI / Swagger</li></ul></div>
+    <div><h4 class="label">Programming</h4><ul><li data-i="csharp-plain">C#</li><li data-i="python-plain">Python</li><li data-i="typescript-plain">TypeScript</li><li data-i="javascript-plain">JavaScript</li><li data-i="cplusplus-plain">C++</li><li data-i="go-plain">Go</li><li>SQL</li></ul></div>
+    <div><h4 class="label">Backend</h4><ul><li data-i="dotnetcore-plain">.NET / ASP.NET Core</li><li>Entity Framework Core</li><li>LINQ</li><li data-i="django-plain">Django</li><li data-i="fastapi-plain">FastAPI</li><li>REST APIs</li><li>SignalR</li><li>JWT authentication</li><li>OpenAPI / Swagger</li><li>OpenAI &amp; Anthropic APIs</li></ul></div>
     <div><h4 class="label">Databases &amp; Messaging</h4><ul><li data-i="postgresql-plain">PostgreSQL</li><li data-i="microsoftsqlserver-plain">Microsoft SQL Server</li><li data-i="apachekafka-original">Apache Kafka</li><li>ksqlDB</li><li data-i="rabbitmq-original">RabbitMQ</li></ul></div>
-    <div><h4 class="label">DevOps &amp; Cloud</h4><ul><li data-i="linux-plain">Linux</li><li data-i="docker-plain">Docker</li><li data-i="kubernetes-plain">Kubernetes</li><li data-i="azure-plain">Azure</li><li data-i="ansible-plain">Ansible</li><li data-i="githubactions-plain">GitHub Actions / CI/CD</li><li data-i="bash-plain">Bash</li><li data-i="powershell-plain">PowerShell</li></ul></div>
-    <div><h4 class="label">Tools &amp; Testing</h4><ul><li data-i="git-plain">Git</li><li data-i="github-original">GitHub</li><li data-i="bitbucket-original">Bitbucket</li><li data-i="postman-plain">Postman</li><li data-i="nuget-original">NuGet</li><li>xUnit</li></ul></div>
+    <div><h4 class="label">DevOps &amp; Cloud</h4><ul><li data-i="linux-plain">Linux</li><li data-i="docker-plain">Docker</li><li data-i="kubernetes-plain">Kubernetes</li><li data-i="azure-plain">Azure (App Service, Blob Storage)</li><li data-i="ansible-plain">Ansible</li><li data-i="githubactions-plain">GitHub Actions / CI/CD</li><li data-i="bash-plain">Bash</li><li data-i="powershell-plain">PowerShell</li></ul></div>
+    <div><h4 class="label">Tools &amp; Testing</h4><ul><li data-i="git-plain">Git</li><li data-i="github-original">GitHub</li><li data-i="bitbucket-original">Bitbucket</li><li data-i="postman-plain">Postman</li><li data-i="nuget-original">NuGet</li><li>xUnit</li><li data-i="pytest-plain">pytest</li><li>Testcontainers</li><li>Claude Code / Codex</li></ul></div>
   </div>
   <div class="seat" data-r>
     <div>
       <span class="label">Seat of learning</span>
       <h3>Czech University of Life Sciences Prague (CZU)</h3>
       <p>Bachelor of Science in Informatics · Oct 2025 – Jun 2028 (expected)</p>
+      <p>Previously: Charles University · Bachelor of Science in Computer Science · 2024 – 2025</p>
     </div>
     <div>
       <span class="label">Tongues spoken</span>
       <div class="tongues">
         <span>Azerbaijani · Native</span><span>English · C1</span><span>Turkish · B2</span>
-        <span>Russian · B2</span><span>German · A2</span><span>Czech · A1</span><span class="learning">Persian · Learning</span>
+        <span>Russian · B2</span><span>German · A2</span><span>Czech · A1</span>
       </div>
     </div>
   </div>
@@ -656,7 +682,7 @@ footer a{text-decoration:none}
         <ul>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 4L44 15L39 17L31 9Z"/><path d="M35 13L24 24"/><path d="M24 24C20 20 13 21 12 26C11 29 8 29 6 31C2 35 6 44 13 42C16 41 17 38 20 37C25 36 28 30 24 24Z"/><path d="M12 32L16 36M15 29L19 33"/></svg><b>Electric guitar</b><span>Learning the bard's craft</span></li>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L12 28L34 6L42 14L20 36Z"/><path d="M12 28L20 36M30 10L38 18"/></svg><b>Sketching &amp; drawing</b><span>Illuminating the margins</span></li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14H30V30H18L10 36V30H8Z"/><path d="M30 20H40V34H38V40L31 34H22V30"/><path d="M13 20H25M13 25H21"/></svg><b>Languages</b><span>Seventh tongue: Persian</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14H30V30H18L10 36V30H8Z"/><path d="M30 20H40V34H38V40L31 34H22V30"/><path d="M13 20H25M13 25H21"/></svg><b>Languages</b><span>Aimed seventh tongue</span></li>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30V24A16 16 0 0 1 40 24V30"/><rect x="6" y="28" width="8" height="12" rx="2"/><rect x="34" y="28" width="8" height="12" rx="2"/></svg><b>Music</b><span>The minstrel's hour</span></li>
         </ul>
       </div>
