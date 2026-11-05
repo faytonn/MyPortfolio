@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fatima Valiyeva | Software Engineer</title>
-<meta name="description" content="Fatima Valiyeva, software engineer in Prague: backend, cloud and AI. Experience at Apple, HP and TeskUp." />
+<meta name="description" content="Fatima Valiyeva, software engineer in Prague: backend, infrastructure and AI. Experience at Apple, HP and TeskUp." />
 <meta property="og:title" content="Fatima Valiyeva | Software Engineer" />
-<meta property="og:description" content="Backend, cloud and AI. Experience at Apple, HP and TeskUp." />
+<meta property="og:description" content="Backend, infrastructure and AI. Experience at Apple, HP and TeskUp." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0C0C0D" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -136,6 +136,7 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .deed .when b{display:block;font:500 11px var(--mono);letter-spacing:.2em;color:var(--or);margin-bottom:8px}
 .deed h3{font:400 clamp(44px,7vw,104px)/.88 var(--display);text-transform:uppercase;transition:color .3s}
 .deed:hover h3{color:var(--gules)}
+.deed h3 .logo{display:inline-block;width:.72em;height:.72em;margin-right:.22em;vertical-align:-.02em;fill:currentColor}
 .deed .role{margin-top:12px;color:var(--or);font-weight:500}
 .deed ul{list-style:none;margin-top:18px;max-width:46em}
 .deed li{padding-left:22px;position:relative;margin-top:10px;color:#D9D2C3}
@@ -147,7 +148,9 @@ section.block{padding:clamp(80px,12vw,160px) var(--pad) 0;scroll-margin-top:-40p
 .armory ul{list-style:none}
 .armory li{display:flex;align-items:center;gap:12px;font-size:15.5px;padding:6px 0;color:var(--argent);transition:color .25s}
 .armory li::before{content:"";width:20px;flex:none}
-.armory li[data-i]::before{display:none}
+.armory li[data-i]::before,.armory li[data-g]::before{display:none}
+.armory li svg.g{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:opacity .25s}
+.armory li:hover svg.g{opacity:1}
 .armory li img{width:20px;height:20px;flex:none;filter:brightness(0) invert(.86) sepia(.25);opacity:.75;transition:filter .25s,opacity .25s}
 /* gold tint for the logo on hover */
 .armory li:hover{color:var(--or)}
@@ -476,11 +479,11 @@ footer a{text-decoration:none}
   <article class="deed" data-r>
     <div class="when"><b>DEED I</b>Mar 2026 – Sep 2026<br />Prague, Czech Republic</div>
     <div>
-      <h3>Apple</h3>
+      <h3><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</h3>
       <div class="role">Software Engineer Intern, CoreOS</div>
       <ul>
-        <li>Owned end to end an internal engineering-health platform (Django, React, PostgreSQL) scoring 2,500+ repositories on 45 static and AI-based checks across 6 quality dimensions.</li>
-        <li>Designed the evaluation pipeline and 16 integrations (source control, CI/CD, internal tools), turning about 375 hours of manual assessment into a 3–4-hour automated run.</li>
+        <li>Built and owned an internal engineering-health platform (Django, React, PostgreSQL) scoring 2,500+ repositories on 45 static and AI-based checks across 6 quality dimensions.</li>
+        <li>Designed the evaluation pipeline and 16 integrations, cutting 375 hours of manual assessment to a 3–4-hour automated run.</li>
         <li>Adopted across CoreOS after the internship; teams now track their repository-health scores against a 100% target set by engineering leadership.</li>
       </ul>
     </div>
@@ -489,11 +492,11 @@ footer a{text-decoration:none}
   <article class="deed" data-r>
     <div class="when"><b>DEED II</b>May 2025 – Mar 2026<br />Prague, Czech Republic</div>
     <div>
-      <h3>HP Inc.</h3>
+      <h3><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg>HP Inc.</h3>
       <div class="role">Software Systems Engineer Intern</div>
       <ul>
-        <li>Built and operated a production Kafka pipeline on Kubernetes (KRaft, Schema Registry, ksqlDB, Kafka Connect, PostgreSQL) collecting telemetry from 32+ factory servers to trace units and find defect causes.</li>
-        <li>Automated ksqlDB and connector deployments across dev, integration and production with Ansible: setup from about 30 to 2 minutes.</li>
+        <li>Built and operated a production Kafka pipeline on Kubernetes (with Schema Registry) collecting telemetry from 32+ factory servers across HP’s global laptop production of 60M+ devices a year, used to trace units and find defect causes.</li>
+        <li>Automated ksqlDB and connector deployments across dev, integration and production with Ansible, cutting setup from about 30 to 2 minutes.</li>
         <li>Kept it secure and reliable: maintained custom Kafka Connect images, fixed schema mismatches and failed-record handling, remediated Harbor-reported vulnerabilities.</li>
       </ul>
     </div>
@@ -505,8 +508,7 @@ footer a{text-decoration:none}
       <h3>TeskUp</h3>
       <div class="role">Backend Developer &amp; Team Lead</div>
       <ul>
-        <li>Owned backend architecture and API design for an EdTech platform, building C# services for authentication, bookings, payments and course access with ASP.NET Core and EF Core.</li>
-        <li>Led a four-person backend team from feature design through code review, breaking features into API and database tasks and reviewing every backend pull request.</li>
+        <li>Owned backend architecture for an EdTech platform (ASP.NET Core, EF Core): auth, bookings, payments, course access; led a 4-person team and reviewed every PR.</li>
         <li>Built tools to flag paid bookings with missing enrollments and used AI-assisted triage to identify duplicate support reports and route issues to the responsible team.</li>
       </ul>
     </div>
@@ -533,9 +535,9 @@ footer a{text-decoration:none}
         <ul>
           <li>ASP.NET Core API deployed to Azure App Service</li>
           <li>Uploaded files stored in Azure Blob Storage</li>
-          <li>Deployed by GitHub Actions on every push</li>
+          <li>Auto-deployed with GitHub Actions</li>
         </ul>
-        <p class="tech">C# · ASP.NET Core · SignalR · EF Core · PostgreSQL · React · TypeScript · xUnit · Testcontainers · Azure · GitHub Actions</p>
+        <p class="tech">C# · ASP.NET Core · SignalR · EF Core · PostgreSQL · React · TypeScript · xUnit · Testcontainers · Azure · GitHub Actions · Docker</p>
         <a class="gh" href="https://relay-room.com" target="_blank" rel="noopener noreferrer">Visit relay-room.com <span>→</span></a>
         <a class="gh" href="https://github.com/faytonn/relayroom" target="_blank" rel="noopener noreferrer">GitHub <span>→</span></a>
       </div>
@@ -551,11 +553,11 @@ footer a{text-decoration:none}
           <path d="M34 30H52L58 36L52 42H34Z"/>
         </svg>
         <h3>ModelMux</h3>
-        <p>LLM gateway that routes chat requests across Anthropic and OpenAI by cost or p95 latency, with retries and fallback breakers.</p>
+        <p>LLM gateway that routes AI requests between Anthropic and OpenAI by cost or speed, switching automatically if one fails.</p>
         <ul>
-          <li>Cost- or p95-latency-based routing between providers</li>
-          <li>Retries and fallback circuit breakers</li>
-          <li>0% client errors through a full primary-provider outage in load tests</li>
+          <li>Cost- or speed-based routing between providers</li>
+          <li>Automatic failover when a provider goes down</li>
+          <li>0 failed requests through a full provider outage in load tests</li>
         </ul>
         <p class="tech">Python · FastAPI · Anthropic &amp; OpenAI APIs · Prometheus · pytest · Docker · GitHub Actions</p>
         <a class="gh" href="https://github.com/faytonn/modelmux" target="_blank" rel="noopener noreferrer">View on GitHub <span>→</span></a>
@@ -612,11 +614,11 @@ footer a{text-decoration:none}
     <p><span class="label">§ III — Stack</span><br />The tools kept sharp, and the arms they bear.</p>
   </div>
   <div class="armory" data-r>
-    <div><h4 class="label">Programming</h4><ul><li data-i="csharp-plain">C#</li><li data-i="python-plain">Python</li><li data-i="typescript-plain">TypeScript</li><li data-i="javascript-plain">JavaScript</li><li data-i="cplusplus-plain">C++</li><li data-i="go-plain">Go</li><li>SQL</li></ul></div>
-    <div><h4 class="label">Backend</h4><ul><li data-i="dotnetcore-plain">.NET / ASP.NET Core</li><li>Entity Framework Core</li><li>LINQ</li><li data-i="django-plain">Django</li><li data-i="fastapi-plain">FastAPI</li><li>REST APIs</li><li>SignalR</li><li>JWT authentication</li><li>OpenAPI / Swagger</li><li>OpenAI &amp; Anthropic APIs</li></ul></div>
-    <div><h4 class="label">Databases &amp; Messaging</h4><ul><li data-i="postgresql-plain">PostgreSQL</li><li data-i="microsoftsqlserver-plain">Microsoft SQL Server</li><li data-i="apachekafka-original">Apache Kafka</li><li>ksqlDB</li><li data-i="rabbitmq-original">RabbitMQ</li></ul></div>
+    <div><h4 class="label">Programming</h4><ul><li data-i="csharp-plain">C#</li><li data-i="python-plain">Python</li><li data-i="typescript-plain">TypeScript</li><li data-i="javascript-plain">JavaScript</li><li data-i="cplusplus-plain">C++</li><li data-i="go-plain">Go</li><li data-g="db">SQL</li></ul></div>
+    <div><h4 class="label">Backend</h4><ul><li data-i="dotnetcore-plain">.NET / ASP.NET Core</li><li data-g="table">Entity Framework Core</li><li data-g="funnel">LINQ</li><li data-i="django-plain">Django</li><li data-i="fastapi-plain">FastAPI</li><li data-g="braces">REST APIs</li><li data-g="signal">SignalR</li><li data-i="si:jsonwebtokens">JWT authentication</li><li data-i="si:swagger">OpenAPI / Swagger</li><li data-i="si:openai">OpenAI &amp; Anthropic APIs</li></ul></div>
+    <div><h4 class="label">Databases &amp; Messaging</h4><ul><li data-i="postgresql-plain">PostgreSQL</li><li data-i="microsoftsqlserver-plain">Microsoft SQL Server</li><li data-i="apachekafka-original">Apache Kafka</li><li data-g="stream">ksqlDB</li><li data-i="rabbitmq-original">RabbitMQ</li></ul></div>
     <div><h4 class="label">DevOps &amp; Cloud</h4><ul><li data-i="linux-plain">Linux</li><li data-i="docker-plain">Docker</li><li data-i="kubernetes-plain">Kubernetes</li><li data-i="azure-plain">Azure (App Service, Blob Storage)</li><li data-i="ansible-plain">Ansible</li><li data-i="githubactions-plain">GitHub Actions / CI/CD</li><li data-i="bash-plain">Bash</li><li data-i="powershell-plain">PowerShell</li></ul></div>
-    <div><h4 class="label">Tools &amp; Testing</h4><ul><li data-i="git-plain">Git</li><li data-i="github-original">GitHub</li><li data-i="bitbucket-original">Bitbucket</li><li data-i="postman-plain">Postman</li><li data-i="nuget-original">NuGet</li><li>xUnit</li><li data-i="pytest-plain">pytest</li><li>Testcontainers</li><li>Claude Code / Codex</li></ul></div>
+    <div><h4 class="label">Tools &amp; Testing</h4><ul><li data-i="git-plain">Git</li><li data-i="github-original">GitHub</li><li data-i="bitbucket-original">Bitbucket</li><li data-i="postman-plain">Postman</li><li data-i="nuget-original">NuGet</li><li data-g="check">xUnit</li><li data-i="si:pytest">pytest</li><li data-g="box">Testcontainers</li><li data-i="si:claude">Claude Code / Codex</li></ul></div>
   </div>
   <div class="seat" data-r>
     <div>
@@ -682,7 +684,7 @@ footer a{text-decoration:none}
         <ul>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 4L44 15L39 17L31 9Z"/><path d="M35 13L24 24"/><path d="M24 24C20 20 13 21 12 26C11 29 8 29 6 31C2 35 6 44 13 42C16 41 17 38 20 37C25 36 28 30 24 24Z"/><path d="M12 32L16 36M15 29L19 33"/></svg><b>Electric guitar</b><span>Learning the bard's craft</span></li>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L12 28L34 6L42 14L20 36Z"/><path d="M12 28L20 36M30 10L38 18"/></svg><b>Sketching &amp; drawing</b><span>Illuminating the margins</span></li>
-          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14H30V30H18L10 36V30H8Z"/><path d="M30 20H40V34H38V40L31 34H22V30"/><path d="M13 20H25M13 25H21"/></svg><b>Languages</b><span>Aimed seventh tongue</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14H30V30H18L10 36V30H8Z"/><path d="M30 20H40V34H38V40L31 34H22V30"/><path d="M13 20H25M13 25H21"/></svg><b>Languages</b><span>Aimed seventh tongue: Persian</span></li>
           <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30V24A16 16 0 0 1 40 24V30"/><rect x="6" y="28" width="8" height="12" rx="2"/><rect x="34" y="28" width="8" height="12" rx="2"/></svg><b>Music</b><span>The minstrel's hour</span></li>
         </ul>
       </div>
@@ -785,14 +787,31 @@ footer a{text-decoration:none}
     bar.classList.add('show');
   }
 
-  // monochrome stack logos (devicon); drop the icon if it fails to load
+  // monochrome stack logos: devicon by default, "si:" names from Simple Icons; drop the icon if it fails to load
   document.querySelectorAll('.armory li[data-i]').forEach(function(li){
     var name = li.getAttribute('data-i');
     var img = new Image();
     img.alt = ''; img.width = 20; img.height = 20; img.loading = 'lazy';
-    img.src = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/' + name.replace(/-(plain|original)$/, '') + '/' + name + '.svg';
+    img.src = name.indexOf('si:') === 0
+      ? 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/' + name.slice(3) + '.svg'
+      : 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/' + name.replace(/-(plain|original)$/, '') + '/' + name + '.svg';
     img.onerror = function(){ img.remove(); li.removeAttribute('data-i'); };
     li.prepend(img);
+  });
+
+  // line glyphs for tools that have no brand logo
+  var glyphs = {
+    db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6V18C5 19.7 8.1 21 12 21S19 19.7 19 18V6M5 12C5 13.7 8.1 15 12 15S19 13.7 19 12"/>',
+    table: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10H20M10 10V19"/>',
+    funnel: '<path d="M4 5H20L14 12V18L10 20V12Z"/>',
+    braces: '<path d="M9 4C6 4 7.5 10 4 12C7.5 14 6 20 9 20M15 4C18 4 16.5 10 20 12C16.5 14 18 20 15 20"/>',
+    signal: '<circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5A5 5 0 0 0 8.5 15.5M15.5 8.5A5 5 0 0 1 15.5 15.5M5.6 5.6A9 9 0 0 0 5.6 18.4M18.4 5.6A9 9 0 0 1 18.4 18.4"/>',
+    stream: '<path d="M3 7Q7.5 3 12 7T21 7M3 12Q7.5 8 12 12T21 12M3 17Q7.5 13 12 17T21 17"/>',
+    check: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12L11 15L16 9"/>',
+    box: '<path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z"/><path d="M4 7.5L12 12L20 7.5M12 12V21"/>'
+  };
+  document.querySelectorAll('.armory li[data-g]').forEach(function(li){
+    li.insertAdjacentHTML('afterbegin', '<svg class="g" viewBox="0 0 24 24" aria-hidden="true">' + glyphs[li.getAttribute('data-g')] + '</svg>');
   });
 
   // Prague clock
